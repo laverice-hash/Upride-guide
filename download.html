@@ -25,9 +25,8 @@
     .copy-status { color: #69f0ae; font-size: 14px; margin: 8px 0 0; }
     .copy-status:empty { display: none; }
     .manual-link { width: 100%; margin-top: 8px; padding: 9px; border: 1px solid #425368; border-radius: 8px; background: #0d1218; color: #eaf3fa; font: inherit; font-size: 13px; }
-    nav { margin-top: 24px; padding-top: 12px; border-top: 1px solid #394a5c; }
-    nav a { display: block; padding: 12px 0; font-weight: 600; }
-    nav a + a { border-top: 1px solid #394a5c; }
+    nav { margin-top: 24px; }
+    nav a { display: flex; min-height: 60px; align-items: center; justify-content: center; padding: 12px 8px; border-top: 1px solid #394a5c; font-weight: 600; text-align: center; }
     a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #83d8ff; outline-offset: 4px; }
   </style>
 </head>
@@ -41,7 +40,7 @@
       <a class="download" href="https://github.com/laverice-hash/Upride-release/releases/latest/download/upride-real-debug.apk">Upride 다운로드</a>
       <p class="filename">upride-real-debug.apk</p>
       <button class="copy" id="copy-link" type="button">설치 파일 링크 복사</button>
-      <p class="copy-help">다운로드가 완료되지 않으면 링크를 복사한 뒤 브라우저 주소창에 붙여넣어 실행해 주세요.</p>
+      <p class="copy-help">다운로드가 완료되지 않으면 링크를 복사하여 메모장 또는 카카오톡 나에게 보내기에 붙여넣고 해당 링크를 눌러 주세요.</p>
       <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
       <input class="manual-link" id="manual-link" type="text" readonly hidden aria-label="설치 파일 주소">
       <nav aria-label="설치 및 업데이트 안내">
@@ -62,7 +61,7 @@
         if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
         await navigator.clipboard.writeText(url);
         manualLink.hidden = true;
-        copyStatus.textContent = "링크가 복사되었습니다. 브라우저 주소창에 붙여넣어 주세요.";
+        copyStatus.textContent = "설치 파일 링크가 복사되었습니다.";
       } catch {
         manualLink.value = url;
         manualLink.hidden = false;
