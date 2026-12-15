@@ -20,10 +20,15 @@
     a { color: #b9e5ff; text-decoration: none; }
     .download { display: flex; min-height: 58px; align-items: center; justify-content: center; padding: 14px; background: #185daa; border: 1px solid #2b74c4; border-radius: 11px; color: #fff; font-size: 19px; font-weight: 750; }
     .filename { color: #9cb2c6; font-size: 13px; overflow-wrap: anywhere; margin: 10px 0 0; }
+    .copy { display: block; width: 100%; min-height: 52px; margin: 16px 0 0; padding: 12px; border: 1px solid #425368; border-radius: 11px; background: #263845; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .copy-help { color: #b2c5d6; font-size: 13px; line-height: 1.6; margin: 10px 0 0; }
+    .copy-status { color: #69f0ae; font-size: 14px; margin: 8px 0 0; }
+    .copy-status:empty { display: none; }
+    .manual-link { width: 100%; margin-top: 8px; padding: 9px; border: 1px solid #425368; border-radius: 8px; background: #0d1218; color: #eaf3fa; font: inherit; font-size: 13px; }
     nav { margin-top: 24px; padding-top: 12px; border-top: 1px solid #394a5c; }
     nav a { display: block; padding: 12px 0; font-weight: 600; }
     nav a + a { border-top: 1px solid #394a5c; }
-    a:focus-visible { outline: 3px solid #83d8ff; outline-offset: 4px; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #83d8ff; outline-offset: 4px; }
   </style>
 </head>
 <body>
@@ -35,11 +40,37 @@
       <p class="meta">Android · 최신 버전</p>
       <a class="download" href="https://github.com/laverice-hash/Upride-release/releases/latest/download/upride-real-debug.apk">Upride 다운로드</a>
       <p class="filename">upride-real-debug.apk</p>
+      <button class="copy" id="copy-link" type="button">설치 파일 링크 복사</button>
+      <p class="copy-help">다운로드가 완료되지 않으면 링크를 복사한 뒤 브라우저 주소창에 붙여넣어 실행해 주세요.</p>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      <input class="manual-link" id="manual-link" type="text" readonly hidden aria-label="설치 파일 주소">
       <nav aria-label="설치 및 업데이트 안내">
         <a href="index.html">신규 사용자 설치 안내</a>
         <a href="update.html">기존 사용자 업데이트 안내</a>
       </nav>
     </section>
   </main>
+  <script>
+    const downloadLink = document.querySelector(".download");
+    const copyButton = document.getElementById("copy-link");
+    const copyStatus = document.getElementById("copy-status");
+    const manualLink = document.getElementById("manual-link");
+
+    copyButton.addEventListener("click", async () => {
+      const url = downloadLink.href;
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(url);
+        manualLink.hidden = true;
+        copyStatus.textContent = "링크가 복사되었습니다. 브라우저 주소창에 붙여넣어 주세요.";
+      } catch {
+        manualLink.value = url;
+        manualLink.hidden = false;
+        manualLink.focus();
+        manualLink.select();
+        copyStatus.textContent = "자동 복사가 되지 않았습니다. 아래 주소를 길게 눌러 복사해 주세요.";
+      }
+    });
+  </script>
 </body>
 </html>
